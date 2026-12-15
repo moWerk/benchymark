@@ -14,6 +14,8 @@ Page {
     id: page
     allowedOrientations: Orientation.Portrait
 
+    Common { id: common }
+
     // Stamped into every result; runs of another scene do not compare.
     // sfos-2.0: a fixed render size and calibrated loads with a score
     // (resolution point by Mister Magister, 2026-10-18), not comparable to 1.x.
@@ -24,7 +26,7 @@ Page {
     // and scaling, and the scores bent around both (night audit).
     // sfos-2.3: the Benchy boats projected on the GPU, One million counted
     // by a worker that never waits; both scores change on every device.
-    readonly property string sceneVersion: "sfos-2.3"
+    readonly property string sceneVersion: common.sceneVersion
     readonly property int stageSeconds: 10    // a system stage, measured
     // A graphics stage: two seconds not measured while clocks and caches
     // settle, then six measured; how far its two halves' scores lie apart
@@ -32,12 +34,7 @@ Page {
     // with "Show stages moving", two seconds on screen at the display's own
     // pace before that, for the eye only: not measured (mo, 2026-10-19)
     readonly property int introSeconds: 2
-    ConfigurationValue {
-        id: showMotion
-        key: "/apps/harbour-benchymark/showMotion"
-        defaultValue: true
-    }
-    readonly property bool motion: showMotion.value === true || showMotion.value === "true"
+    readonly property bool motion: common.showMotion.value === true || common.showMotion.value === "true"
     property bool intro: false   // a graphics stage on screen before it is measured
     readonly property int warmupSeconds: 2
     readonly property int measureSeconds: 6
@@ -165,12 +162,6 @@ Page {
     readonly property bool loop: mode !== "once"
     readonly property int hourSeconds: 3600
 
-    // the start page's hints, switchable in the settings (mo, 2026-10-18)
-    ConfigurationValue {
-        id: showHints
-        key: "/apps/harbour-benchymark/showHints"
-        defaultValue: true
-    }
     // Settings and the saved runs, as tabs; a saved run opens on top
     function openSettings(tab) {
         return pageStack.push(Qt.resolvedUrl("SettingsPage.qml"),
@@ -862,7 +853,7 @@ Page {
                         // hints on: a tap opens the description; off: the whole row
                         // ticks the stage (mo, 2026-10-18)
                         onClicked: {
-                            if (showHints.value === true || showHints.value === "true")
+                            if (common.showHints.value === true || common.showHints.value === "true")
                                 page.openAbout = row.open ? -1 : index
                             else
                                 page.setOn(modelData.key, !page.isOn(modelData.key))
@@ -900,7 +891,7 @@ Page {
                 id: loopToggle
                 anchors.horizontalCenter: parent.horizontalCenter
                 // "run": a sequence is run (mo, 2026-10-17)
-                text: page.modeNames[page.mode]
+                text: common.modeNames[page.mode]
                 color: loopArea.pressed ? Theme.highlightColor : Theme.primaryColor
                 font.pixelSize: Theme.fontSizeLarge
                 MouseArea {
@@ -917,7 +908,7 @@ Page {
                 width: parent.width - 2 * x
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap
-                visible: showHints.value === true || showHints.value === "true"
+                visible: common.showHints.value === true || common.showHints.value === "true"
                 text: page.modeHints[page.mode]
                 font.pixelSize: Theme.fontSizeExtraSmall
                 color: Theme.secondaryHighlightColor
@@ -1080,7 +1071,7 @@ Page {
         repeat: true
         triggeredOnStart: true
         running: page.view === "run" && page.mode === "hour"
-        onTriggered: page.hourLeft = page.clockText(page.hourSeconds - (Date.now() - page.runStarted) / 1000)
+        onTriggered: page.hourLeft = common.clockText(page.hourSeconds - (Date.now() - page.runStarted) / 1000)
     }
 
     MouseArea {
@@ -1109,20 +1100,6 @@ Page {
         onBackClicked: page.view = "select"
     }
 
-    function clockText(seconds) {
-        var t = Math.max(0, Math.round(seconds))
-        var two = function (n) { return (n < 10 ? "0" : "") + n }
-        return Math.floor(t / 3600) + ":" + two(Math.floor(t / 60) % 60) + ":" + two(t % 60)
-    }
-
-    readonly property var modeNames: ({
-        //% "Run once"
-        once: qsTrId("id-run-once"),
-        //% "Run one hour"
-        hour: qsTrId("id-run-hour"),
-        //% "Run in loop"
-        loop: qsTrId("id-run-loop")
-    })
     readonly property var modeHints: ({
         //% "For comparable results"
         once: qsTrId("id-hint-once"),

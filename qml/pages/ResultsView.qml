@@ -8,7 +8,6 @@
 // switched (mo, 2026-10-18), on a dark ground so the PNG is not transparent.
 import QtQuick 2.6
 import Sailfish.Silica 1.0
-import Nemo.Configuration 1.0
 
 Item {
     id: view
@@ -17,26 +16,17 @@ Item {
     // key -> { name, score }: the stage names and what each score counts
     property var stageInfo: ({})
     property string openResult: ""   // the row whose score line is open
-    // this version's scene, to mark older runs (as MainPage's sceneVersion)
-    property string currentScene: "sfos-2.3"
+    // this version's scene, to mark older runs
+    property string currentScene: common.sceneVersion
 
     width: parent ? parent.width : Screen.width
     height: resultColumn.height + Theme.paddingLarge
 
-    ConfigurationValue {
-        id: showScoreAbout
-        key: "/apps/harbour-benchymark/showScoreAbout"
-        defaultValue: true
-    }
+    Common { id: common }
     // The system details, each one switchable in the settings (mo,
     // 2026-10-18), so a shared picture shows only what its owner wants.
-    ConfigurationValue {
-        id: hiddenDetails
-        key: "/apps/harbour-benchymark/hiddenDetails"
-        defaultValue: "[]"
-    }
     readonly property var hiddenDetailKeys: {
-        try { return JSON.parse(hiddenDetails.value) } catch (e) { return [] }
+        try { return JSON.parse(common.hiddenDetails.value) } catch (e) { return [] }
     }
     function showDetail(key) { return hiddenDetailKeys.indexOf(key) < 0 }
 
@@ -105,7 +95,7 @@ Item {
         case "kernel": return run.kernel ? "Linux " + String(run.kernel).split("-")[0] : ""
         case "device": return run.device || ""
         case "time": return runStarted > 0 ? Qt.formatDateTime(new Date(runStarted), "yyyy-MM-dd hh:mm")
-                                             + "  ·  " + clockText((runEnded - runStarted) / 1000) : ""
+                                             + "  ·  " + common.clockText((runEnded - runStarted) / 1000) : ""
         case "os": return run.os || ""
         case "gpu": return run.gpu || ""
         case "resolution": return run.resolution ? String(run.resolution).replace("x", " × ") : ""
@@ -150,11 +140,6 @@ Item {
         return lines.join("\n")
     }
     function scoreText(v) { return v >= 100 ? String(Math.round(v)) : v.toFixed(1) }
-    function clockText(seconds) {
-        var t = Math.max(0, Math.round(seconds))
-        var two = function (n) { return (n < 10 ? "0" : "") + n }
-        return Math.floor(t / 3600) + ":" + two(Math.floor(t / 60) % 60) + ":" + two(t % 60)
-    }
     function scoreAboutOf(key) { return stageInfo[key] ? stageInfo[key].score : "" }
 
     // The shared picture always has a dark ground, so on a light ambience
@@ -253,7 +238,7 @@ Item {
                 // one row at a time (mo, 2026-10-18: all at once cluttered)
                 readonly property bool open: r !== null && !view.shareMode && view.openResult === modelData
                 readonly property bool canOpen: r !== null && about !== ""
-                        && (showScoreAbout.value === true || showScoreAbout.value === "true")
+                        && (common.showScoreAbout.value === true || common.showScoreAbout.value === "true")
                 Behavior on height { NumberAnimation { duration: 150; easing.type: Easing.InOutQuad } }
                 clip: true
                 MouseArea {
@@ -641,7 +626,7 @@ Item {
         //% "not throttled"
         if (n === 0) return qsTrId("id-not-throttled")
         //% "throttled %1 % of the run, first at %2"
-        return qsTrId("id-throttled").arg(Math.round(n * 100 / clocks.length)).arg(clockText(first))
+        return qsTrId("id-throttled").arg(Math.round(n * 100 / clocks.length)).arg(common.clockText(first))
     }
 
     readonly property string tempSummary: {

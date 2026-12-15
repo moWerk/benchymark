@@ -24,17 +24,13 @@ Page {
     property int startTab: 0
 
     BenchLog { id: log }
+    Common { id: common }
+    // the dconf keys this page switches, all shared with other pages
+    readonly property ConfigurationValue showHints: common.showHints
+    readonly property ConfigurationValue hiddenDetails: common.hiddenDetails
+    readonly property ConfigurationValue showMotion: common.showMotion
+    readonly property ConfigurationValue showScoreAbout: common.showScoreAbout
 
-    ConfigurationValue {
-        id: showHints
-        key: "/apps/harbour-benchymark/showHints"
-        defaultValue: true
-    }
-    ConfigurationValue {
-        id: hiddenDetails
-        key: "/apps/harbour-benchymark/hiddenDetails"
-        defaultValue: "[]"
-    }
     readonly property var hidden: {
         try { return JSON.parse(hiddenDetails.value) } catch (e) { return [] }
     }
@@ -42,30 +38,6 @@ Page {
         var h = hidden.filter(function (k) { return k !== key })
         if (!on) h.push(key)
         hiddenDetails.value = JSON.stringify(h)
-    }
-    ConfigurationValue {
-        id: showMotion
-        key: "/apps/harbour-benchymark/showMotion"
-        defaultValue: true
-    }
-    ConfigurationValue {
-        id: showScoreAbout
-        key: "/apps/harbour-benchymark/showScoreAbout"
-        defaultValue: true
-    }
-
-    readonly property var modeNames: ({
-        //% "Run once"
-        once: qsTrId("id-run-once"),
-        //% "Run one hour"
-        hour: qsTrId("id-run-hour"),
-        //% "Run in loop"
-        loop: qsTrId("id-run-loop")
-    })
-    function clockText(seconds) {
-        var t = Math.max(0, Math.round(seconds))
-        var two = function (n) { return (n < 10 ? "0" : "") + n }
-        return Math.floor(t / 3600) + ":" + two(Math.floor(t / 60) % 60) + ":" + two(t % 60)
     }
 
     // the saved runs, newest first
@@ -79,12 +51,12 @@ Page {
                 file: r.file,
                 started: r.started,
                 when: r.started ? Qt.formatDateTime(new Date(Date.parse(r.started)), "yyyy-MM-dd hh:mm") : r.file,
-                runtime: r.runtime >= 0 ? clockText(r.runtime) : "",
+                runtime: r.runtime >= 0 ? common.clockText(r.runtime) : "",
                 //% "Stages: %1"
-                about: [modeNames[r.mode] || "", qsTrId("id-stages-count").arg(r.stages),
+                about: [common.modeNames[r.mode] || "", qsTrId("id-stages-count").arg(r.stages),
                         r.version ? "v" + r.version : "",
                         // an older scene's scores do not compare with this one's
-                        r.scene && r.scene !== "sfos-2.3" ? r.scene : ""]
+                        r.scene && r.scene !== common.sceneVersion ? r.scene : ""]
                        .filter(function (x) { return x !== "" }).join("  ·  ")
             })
         }
