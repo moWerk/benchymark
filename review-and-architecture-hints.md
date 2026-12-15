@@ -40,7 +40,7 @@ Line counts as of the Unreleased entry in `CHANGELOG.md`.
 - `harbour-benchymark.qml` (20): the window and the cover.
 - `pages/MainPage.qml` (1111): the whole run: the stage list, the run modes, the sequence of stages, the scoring, the run's JSON. Its `sceneVersion` comment is the history of the scenes.
 - `pages/Common.qml` (51): what several pages share: the scene version, the dconf keys two pages read, `clockText()` and the run mode names. Each page makes its own instance.
-- `pages/ResultsView.qml` (640): one run's results drawn from its JSON, on the page and off screen for Share. `pages/ResultsPane.qml` (219) adds the pulley and Share, `pages/ResultsPage.qml` (21) shows a saved run.
+- `pages/ResultsView.qml` (635): one run's results drawn from its JSON, on the page and off screen for Share. `pages/ResultsPane.qml` (219) adds the pulley and Share, `pages/ResultsPage.qml` (21) shows a saved run.
 - `pages/SettingsPage.qml` (305): Settings and the saved runs as two tabs (private Silica `TabView`). `pages/ComparePage.qml` (143): two saved runs side by side.
 - `stages/`: one file per stage. The graphics stages `BenchyLow`, `BenchyHigh`, `Glow`, `ShaderLow`, `ShaderHigh`, `BufferStage` (with `BufferUbo`, `BufferSsbo`, `BufferTexture`), `Overdraw`, `Cascade`, `Icons`; the system stages `CpuPrime`, `CpuPrimeSingle`, `Memory`, `OneMillion` (with the worker `counter.js`), `Storage`. `Motion.js` moves the stages by measured time, `Ramp.js` is the AsteroidOS colour ramp.
 
@@ -73,6 +73,6 @@ What `LLMGD.md`, the commit messages and the README record:
 
 - 2.2.0: two full runs back to back on a Sony Xperia XA2 (4.4, armv7hl), the Jolla Tablet (4.6, i486) and the Jolla C2 (5.1, aarch64), plus the cases listed in `LLMGD.md`.
 - 2.3.0: one full run per device on 2026-11-19 on the Jolla Phone 2026, Jolla C2, Jolla Tablet, Xperia XA2, Xperia X and Nexus 5, and three runs on two F(x)tec Pro¹-X; the run files are in `results/mosen/`.
-- Not checked: see "What was not checked" in `LLMGD.md`.
+- Not checked: see "What was not checked (as of 2.2.0)" in `LLMGD.md`; 2.3.0 has since run on the Jolla Phone 2026 (MediaTek).
 
 `tests/test_static.py` (run: `python3 -m pytest -q tests/`) checks without building: qmllint (Qt 5) on every QML file of `qml/`, no ES6+ or Qt 5.15 syntax, no `default property list<T>`, `Sailfish.Silica.private` only in `SettingsPage.qml`, every `qsTrId` with its `//%` text and the `.ts` in step, a licence header in every source file, every phone QML, JS and C++ file named in this file, the scene string only in `Common.qml`, and the `.desktop`, sailjail, `.pro` and spec names in agreement with `main.cpp`. The watch tree is outside these checks. There are no behaviour tests.

@@ -54,7 +54,7 @@ LLMGD: v0.3; assurance=A2; flags=T; origin={O0:.2,O1:.8}; origin_headline=O1; sc
 All labels are self-graded by the same LLM that wrote the code (author-side). An
 independent grading is the only thing that removes that conflict.
 
-## What was not checked
+## What was not checked (as of 2.2.0)
 
 A MediaTek device, the Xiaomi Pad 6 (hybris), 90/120 Hz panels, light ambiences, a full
 disk, a loop run longer than five minutes with the 2.2 measuring. The code has no
