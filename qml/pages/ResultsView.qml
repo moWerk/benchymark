@@ -81,12 +81,7 @@ Item {
         mode: qsTrId("id-detail-mode")
     })
     function modeName(m) {
-        //% "Run one hour"
-        return m === "hour" ? qsTrId("id-run-hour")
-                //% "Run in loop"
-                : m === "loop" ? qsTrId("id-run-loop")
-                //% "Run once"
-                : qsTrId("id-run-once")
+        return m === "hour" || m === "loop" ? common.modeNames[m] : common.modeNames.once
     }
     function detailText(key) {
         if (!run) return ""
