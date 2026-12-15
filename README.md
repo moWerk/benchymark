@@ -306,23 +306,9 @@ and quits. Scripts in the author's workspace drive these over ssh. A
 headless test with the display off needs a wakelock: with autosleep the
 device suspends every second or two, and the run measures the naps.
 
-Credits for the phone version: Twemoji graphics (c) Twitter, Inc and other
-contributors, CC-BY 4.0 (the rocket); ionicons, MIT (the flash); the icon's
-leaf shape after the SailfishOS stock icons.
-Forum user ahjolinna ran the first results on other devices and suggested
-the CPU single core stage, the temperature curve as a thermal test and
-sharing the results, all in 1.1.0
-([thread](https://forum.sailfishos.org/t/35153)).
-Mister Magister asked for the kernel version and inspired the
-battery drain and CPU throttling curves, all in 1.2.0, and his Xiaomi Pad 6
-results raised the question that led to 2.0: do phones with more pixels get
-more work?
-Mir Inza shared the Moto G 2nd gen results and with them the bug report
-for the temperature on old kernels that report whole degrees, fixed in 1.2.1.
-Keijø read the OS version as the kernel's in the results header, which
-gave the 1.3.0 header one named fact a line, and kan_ibal asked for a
-UBO/SSBO comparison: the GL version line in 1.3.0 and the three table
-stages in 2.0.0.
+Credits for the phone version are in [Credits](#credits); what changed in each
+version is in [CHANGELOG.md](CHANGELOG.md), and a reviewer starts with
+[review-and-architecture-hints.md](review-and-architecture-hints.md).
 
 The SailfishOS version was written by an LLM (Claude), directed by the
 author: he chose the stages, their order and loads, the start page, the
@@ -457,6 +443,28 @@ repository.
 
 The layout comes from **digital-nutty-null**; the app structure derives from
 **asteroid-flashlight** by Florent Revest.
+
+### SailfishOS version
+
+- Twemoji graphics (c) Twitter, Inc and other contributors, CC-BY 4.0 (the
+  rocket); ionicons, MIT (the flash); the icon's leaf shape after the
+  SailfishOS stock icons.
+- Forum user ahjolinna ran the first results on other devices and suggested
+  the CPU single core stage, the temperature curve as a thermal test and
+  sharing the results, all in 1.1.0
+  ([thread](https://forum.sailfishos.org/t/35153)), and asked for saved runs
+  (2.1.0).
+- Mister Magister asked for the kernel version and inspired the battery
+  drain and CPU throttling curves, all in 1.2.0, and his Xiaomi Pad 6
+  results raised the question that led to 2.0: do phones with more pixels
+  get more work?
+- Mir Inza shared the Moto G 2nd gen results and with them the bug report
+  for the temperature on old kernels that report whole degrees, fixed in
+  1.2.1.
+- Keijø read the OS version as the kernel's in the results header, which
+  gave the 1.3.0 header one named fact a line.
+- kan_ibal asked for a UBO/SSBO comparison: the GL version line in 1.3.0 and
+  the three table stages in 2.0.0.
 
 Licensed **GPL-3.0-or-later**, matching the other AsteroidOS apps.
 

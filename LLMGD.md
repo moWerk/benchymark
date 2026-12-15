@@ -6,7 +6,19 @@ who tested every release on his own devices. He has not read the code line by li
 says what happened inside the V, graded with [LLMGD](https://github.com/moWerk/llmgd-specs)
 (v0.3), so a reviewer knows what to trust and where to look.
 
-## Current release: 2.2.0
+## Current release: 2.3.0
+
+2.3.0 (2026-11-12) adds four code changes to 2.2.0, each graded in its own commit as
+LLMGD-3 (A3, flags U and T): the boats projected on the GPU
+([c69ce38](https://github.com/moWerk/benchymark/commit/c69ce38)), the One million worker
+([edd31c5](https://github.com/moWerk/benchymark/commit/edd31c5)), the table corners from
+a vertex buffer ([35fcb7d](https://github.com/moWerk/benchymark/commit/35fcb7d)) and the
+"soc" thermal zone left out ([4613f95](https://github.com/moWerk/benchymark/commit/4613f95)).
+The release commit itself (version, scene, README) was graded LLMGD-2 before any 2.3.0 run;
+the author's devices ran it on 2026-11-19 (the README's table, the run files in
+`results/mosen/`). The release as a whole has not been graded again.
+
+## 2.2.0, the method release
 
 ```
 Disclosure: LLMGD-2 · origin O1 (audit, method change and fixes by the LLM; the author's call to rework for good and his design calls; tested on three devices; self-graded)
@@ -46,7 +58,8 @@ independent grading is the only thing that removes that conflict.
 
 A MediaTek device, the Xiaomi Pad 6 (hybris), 90/120 Hz panels, light ambiences, a full
 disk, a loop run longer than five minutes with the 2.2 measuring. The code has no
-automated tests; testing means builds and runs on the three devices above.
+behaviour tests (`tests/test_static.py` checks the sources without running them); testing
+means builds and runs on the devices above.
 
 ## Review readiness
 
@@ -63,8 +76,9 @@ branch follows, so a review spends its time on the code:
 - **README:** the [SailfishOS section](https://github.com/moWerk/benchymark/tree/sailfishos#sailfishos)
   says who did what and carries the port's label; the run files behind its result table
   are in [`results/mosen/`](https://github.com/moWerk/benchymark/tree/sailfishos/results/mosen).
-- **Not yet:** a `review-and-architecture-hints.md` (the reviewer's entry point), a
-  "What was checked, and what was not" section in the README, "Superseded by" links on
+- **Reviewer's entry point:** [`review-and-architecture-hints.md`](review-and-architecture-hints.md);
+  static checks in `tests/test_static.py`; the version history in `CHANGELOG.md`.
+- **Not yet:** a "What was checked, and what was not" section in the README, "Superseded by" links on
   older releases. The history has not been refactored (PRACTICE §10).
 
 Where to start reading: off-screen measuring in `src/Offscreen.cpp`, the system stages in
