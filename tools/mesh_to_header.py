@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Timo Könnecke <github.com/moWerk>
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # SailfishOS: turn src/benchy-mesh.js (the watch's JS table) into a C++
 # header for the Wireframe item: the vertices, and every chain broken into
 # line segments (index pairs), tagged with the strip they came from.

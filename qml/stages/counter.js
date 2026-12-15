@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Timo Könnecke <github.com/moWerk>
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
 // The One Million worker: counts in stretches of about 50 ms and after each
 // sends the steps, the time the counting took and a batch of random dots,
 // without waiting for an answer. A request counts for about a quarter of a

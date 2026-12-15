@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Timo Könnecke <github.com/moWerk>
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # SailfishOS: the launcher icon. A low-poly side view of 3DBenchy, its
 # proportions taken from the app's mesh (side projection traced in a 600 px
 # frame, then straightened by hand), in the SailfishOS leaf shape: the boat
@@ -12,7 +15,7 @@ variant = sys.argv[1] if len(sys.argv) > 1 else "grid"
 out = sys.argv[2] if len(sys.argv) > 2 else "icons/harbour-benchymark.svg"
 
 # clockwise from the aft deck; the stern itself is cut: deck and keel run
-# straight out to the left under the ring (mo, 2026-10-17)
+# straight out to the left under the ring (the author, 2026-10-17)
 OFF = 5     # ends inside the ring, which covers it
 outline = [
     (OFF, 442), (130, 442), (130, 408), (216, 350),
@@ -74,7 +77,7 @@ elif variant == "streaks":
     layer += '<path d="M40 %.1f Q 250 %.1f %.1f %.1f L %.1f %.1f Q 250 %.1f 40 %.1f Z" fill="url(#wake)"/>' % (Y(560), Y(548), X(430), Y(552), X(420), Y(575), Y(600), Y(600))
 elif variant == "grid":
     # a perspective floor running to a glowing sun inside the boat's body,
-    # zoomed in: few, thick lines and a strong sun (mo, 2026-10-17)
+    # zoomed in: few, thick lines and a strong sun (the author, 2026-10-17)
     vx, hy = 256, 300            # vanishing point, the boat's middle
     defs += ('<radialGradient id="sun" cx="%d" cy="%d" r="230" gradientUnits="userSpaceOnUse">'
              '<stop offset="0" stop-color="#ffd84a" stop-opacity="0.95"/>'

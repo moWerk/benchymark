@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Timo Könnecke <github.com/moWerk>
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
 // The stages' motion as functions of their time t in seconds, set by the
 // page on screen and by OffscreenRun off screen: every device measures the
 // same six seconds of animation (2.2).
