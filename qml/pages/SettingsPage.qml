@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Timo Könnecke <github.com/moWerk>
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// Settings, from the start and the results page's pulley (mo, 2026-10-18):
+// Settings, from the start and the results page's pulley (the author, 2026-10-18):
 // whether the start page explains, whether the results say what each score
 // counts, and which system details the results show. The saved runs are
 // the second tab, newest first; a tap opens one (asked for on the forum,
-// mo's design, 2026-10-19). Tabs as in BeatFork and Jolla Clock: TabView is
+// the author's design, 2026-10-19). Tabs as in BeatFork and Jolla Clock: TabView is
 // private Silica API (fine for Chum, not for the store).
 import QtQuick 2.6
 import Sailfish.Silica 1.0

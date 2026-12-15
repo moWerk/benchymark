@@ -18,7 +18,7 @@ static const int kEntries = 1024;   // 1024 vec4 = 16 KB, the smallest UBO a GPU
 // One triangle over the whole target, its corners from a small vertex
 // buffer. Until 2.2 it came from gl_VertexID with no attribute array on:
 // the Nexus 5's Adreno 330 drew nothing then and the stage timed bare
-// clears (478 frames/s for UBO and texture alike, mo saw a black stage).
+// clears (478 frames/s for UBO and texture alike, the author saw a black stage).
 static const char *kVertex =
     "in vec2 pos;\n"
     "out vec2 uv;\n"

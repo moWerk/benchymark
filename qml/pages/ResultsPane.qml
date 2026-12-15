@@ -28,7 +28,7 @@ Item {
         // SailfishOS pulls instead of buttons; the nearest to the finger last
         PullDownMenu {
             // hardest to reach: the details and descriptions, without
-            // leaving the results (mo, 2026-10-18)
+            // leaving the results (the author, 2026-10-18)
             MenuItem {
                 visible: pane.showSettings
                 //% "Settings"
@@ -79,12 +79,12 @@ Item {
         onLoaded: item.run = pane.run
     }
     // the picture takes a moment: the page dims to half black and says so
-    // (mo, 2026-10-18)
+    // (the author, 2026-10-18)
     // Then it says where the picture went, or that it could not be saved,
     // before the share menu opens: the save was silent (Michał, 2026-10-19).
     // The note on the dimmed page fades in, pulses twice and fades out,
     // 1.5 s at least however quick the picture is, so it can be read; then
-    // where the picture went fades in (mo, 2026-10-19: the texts cut in).
+    // where the picture went fades in (the author, 2026-10-19: the texts cut in).
     property string shareNote: ""
     property bool shareSaved: false
     property bool shareBusy: false       // from Share image to the share menu

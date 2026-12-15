@@ -17,7 +17,7 @@ Item {
     readonly property bool perPixel: false
     //% "icons/s"
     readonly property string unit: qsTrId("id-unit-icons")
-    // spirals out past the screen edge (mo, 2026-10-17): more arms, more icons
+    // spirals out past the screen edge (the author, 2026-10-17): more arms, more icons
     property int count: 240
     // every icon drawn `stack` times on its spot: load the picture does not show
     property int stack: Math.max(1, load / 480)

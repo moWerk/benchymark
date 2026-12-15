@@ -99,7 +99,7 @@ public:
         return QFile::remove(runsPath() + QLatin1Char('/') + QFileInfo(name).fileName());
     }
     // Share pictures go where the stock screenshot feature puts its own,
-    // Pictures/Screenshots (mo, 2026-10-19); saveToFile makes no folders.
+    // Pictures/Screenshots (the author, 2026-10-19); saveToFile makes no folders.
     // Pictures itself if the folder cannot be made.
     Q_INVOKABLE QString screenshotsDir() const
     {

@@ -20,7 +20,7 @@ Item {
 
     // SailfishOS: the watch's layers each covered the whole panel, which on
     // the phone read as one flat violet; here every layer is a big rounded
-    // square of its own size and turn, so the blending shows (mo, 2026-10-17)
+    // square of its own size and turn, so the blending shows (the author, 2026-10-17)
     Repeater {
         model: stage.layers
         Rectangle {

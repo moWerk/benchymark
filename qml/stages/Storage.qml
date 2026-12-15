@@ -20,11 +20,11 @@ Item {
     signal finished()
 
     readonly property int blocks: 16384    // 256 MB
-    // four 16 KB blocks to a cell, so the cells are big enough to see (mo)
+    // four 16 KB blocks to a cell, so the cells are big enough to see (the author)
     readonly property int group: 4
     readonly property int cells: blocks / group
     readonly property real margin: Math.min(width, height) * 0.05
-    // nine tenths of the free area, centred (mo, 2026-10-17)
+    // nine tenths of the free area, centred (the author, 2026-10-17)
     readonly property real w: (width - 2 * margin) * 0.9
     readonly property real h: (areaBottom - areaTop) * 0.9
     readonly property int cols: Math.max(1, Math.round(Math.sqrt(cells * w / h)))
@@ -37,7 +37,7 @@ Item {
         id: dots
         anchors.fill: parent
         // the blocks meet, half a pixel over: a one pixel gap came out one
-        // or two pixels wide once the fixed render size is scaled (mo)
+        // or two pixels wide once the fixed render size is scaled (the author)
         dotSize: stage.cell + 0.5
         capacity: 2 * stage.cells
     }
@@ -83,7 +83,7 @@ Item {
     //% "Reading"
     readonly property string _r: qsTrId("id-reading")
 
-    // one row, read / write (mo, 2026-10-17)
+    // one row, read / write (the author, 2026-10-17)
     // An error or a stop before the read finished is no result: a dash and
     // why, not "0/0 MB/s" (night audit)
     function results() {

@@ -32,18 +32,18 @@ Page {
     // settle, then six measured; how far its two halves' scores lie apart
     // is the measurement's own spread.
     // with "Show stages moving", two seconds on screen at the display's own
-    // pace before that, for the eye only: not measured (mo, 2026-10-19)
+    // pace before that, for the eye only: not measured (the author, 2026-10-19)
     readonly property int introSeconds: 2
     readonly property bool motion: common.showMotion.value === true || common.showMotion.value === "true"
     property bool intro: false   // a graphics stage on screen before it is measured
     readonly property int warmupSeconds: 2
     readonly property int measureSeconds: 6
     // between stages: the clocks settle within a second, a longer pause
-    // only cooled the device between stages (mo, 2026-10-19)
+    // only cooled the device between stages (the author, 2026-10-19)
     readonly property int gapSeconds: 1
 
     // Every stage draws on the C2's 720 x 1600: a phone with more pixels or
-    // another shape gets exactly the same work (mo, 2026-10-18; the shape
+    // another shape gets exactly the same work (the author, 2026-10-18; the shape
     // since the night audit, 2026-10-19).
     readonly property int renderWidth: 720
     readonly property int renderHeight: 1600
@@ -55,7 +55,7 @@ Page {
         "OVERDRAW", "CASCADE", "ICONS"]
 
     // In the order that reads best: the bright graphics first, text last,
-    // then the system stages, storage at the very end (mo, 2026-10-17).
+    // then the system stages, storage at the very end (the author, 2026-10-17).
     // `score` says what a stage counts and what that shows: under its name
     // on the start page, and under its row in the results.
     // A graphics stage scores its work per second (2.2: a fixed load, off
@@ -150,7 +150,7 @@ Page {
         key: "/apps/harbour-benchymark/loop"
         defaultValue: false
     }
-    // once, hour or loop (mo, 2026-10-18); the old loop switch carries over
+    // once, hour or loop (the author, 2026-10-18); the old loop switch carries over
     ConfigurationValue {
         id: modeConfig
         key: "/apps/harbour-benchymark/mode"
@@ -233,7 +233,7 @@ Page {
     }
 
     // Run one hour runs the display at 50 % with automatic brightness off,
-    // so drains compare (mo, 2026-10-18). The user's values are kept in the
+    // so drains compare (the author, 2026-10-18). The user's values are kept in the
     // settings until they are back, so a killed run restores them at the
     // next start.
     readonly property int hourBrightness: 50
@@ -782,15 +782,15 @@ Page {
 
     // One page that scrolls, as SailfishOS does it: the stages, the loop
     // toggle and Start one under the other, an open description pushes the
-    // rest down (mo, 2026-10-17; a fixed list area cut the descriptions off).
+    // rest down (the author, 2026-10-17; a fixed list area cut the descriptions off).
     SilicaFlickable {
         anchors.fill: parent
         visible: page.view === "select"
         contentHeight: selectColumn.height + Theme.paddingLarge * 3
 
         // the nearest to the finger last: Start run, one flick from the top;
-        // the button at the bottom saves the way back up (mo, 2026-10-19).
-        // Four entries at most (mo).
+        // the button at the bottom saves the way back up (the author, 2026-10-19).
+        // Four entries at most (the author).
         PullDownMenu {
             MenuItem {
                 //% "Settings"
@@ -837,13 +837,13 @@ Page {
 
                     Switch {
                         id: sw
-                        // twice the page margin: easier to hit than at the edge (mo)
+                        // twice the page margin: easier to hit than at the edge (the author)
                         x: Theme.horizontalPageMargin * 2 - Theme.paddingLarge
                         checked: page.isOn(modelData.key)
                         automaticCheck: false
                         onClicked: page.setOn(modelData.key, !checked)
                     }
-                    // SailfishOS lights the text on a press, no bar behind it (mo,
+                    // SailfishOS lights the text on a press, no bar behind it (the author,
                     // 2026-10-18: the bar came from the AsteroidOS port)
                     MouseArea {
                         id: nameArea
@@ -851,7 +851,7 @@ Page {
                         anchors.right: parent.right
                         height: Math.max(sw.height, nameLabel.height + 2 * Theme.paddingSmall)
                         // hints on: a tap opens the description; off: the whole row
-                        // ticks the stage (mo, 2026-10-18)
+                        // ticks the stage (the author, 2026-10-18)
                         onClicked: {
                             if (common.showHints.value === true || common.showHints.value === "true")
                                 page.openAbout = row.open ? -1 : index
@@ -890,7 +890,7 @@ Page {
             Label {
                 id: loopToggle
                 anchors.horizontalCenter: parent.horizontalCenter
-                // "run": a sequence is run (mo, 2026-10-17)
+                // "run": a sequence is run (the author, 2026-10-17)
                 text: common.modeNames[page.mode]
                 color: loopArea.pressed ? Theme.highlightColor : Theme.primaryColor
                 font.pixelSize: Theme.fontSizeLarge
@@ -902,7 +902,7 @@ Page {
                 }
             }
 
-            // what the chosen mode is for, only that one (mo, 2026-10-18)
+            // what the chosen mode is for, only that one (the author, 2026-10-18)
             Label {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * x
@@ -930,7 +930,7 @@ Page {
     }
 
     // Start fades the page to black over a second, then the first stage
-    // comes (mo, 2026-10-17: it cut straight over)
+    // comes (the author, 2026-10-17: it cut straight over)
     Rectangle {
         id: introCover
         anchors.fill: parent
@@ -949,7 +949,7 @@ Page {
     // ── run ───────────────────────────────────────────────────────────────────
     // Black behind the stages, so the ambience does not change the result;
     // between stages it fades out and the progress bar shows on the ambience,
-    // and fades back in before the next stage loads (mo, 2026-10-17).
+    // and fades back in before the next stage loads (the author, 2026-10-17).
     readonly property int fadeMs: 300
     property bool gapEnding: false
     Rectangle {

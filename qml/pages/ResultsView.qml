@@ -5,7 +5,7 @@
 // saved one look the same (saved runs asked for on the forum, 2026-10-19).
 // Shown on the page, and once more off screen for Share: the shared copy
 // shows every system detail and no open description, whatever this viewer
-// switched (mo, 2026-10-18), on a dark ground so the PNG is not transparent.
+// switched (the author, 2026-10-18), on a dark ground so the PNG is not transparent.
 import QtQuick 2.6
 import Sailfish.Silica 1.0
 
@@ -23,7 +23,7 @@ Item {
     height: resultColumn.height + Theme.paddingLarge
 
     Common { id: common }
-    // The system details, each one switchable in the settings (mo,
+    // The system details, each one switchable in the settings (the author,
     // 2026-10-18), so a shared picture shows only what its owner wants.
     readonly property var hiddenDetailKeys: {
         try { return JSON.parse(common.hiddenDetails.value) } catch (e) { return [] }
@@ -170,7 +170,7 @@ Item {
             description: view.run && view.run.version ? "v" + view.run.version : ""
 
             // the free space left of the title: the kernel, always short,
-            // the device, the time of the run (mo, 2026-10-18)
+            // the device, the time of the run (the author, 2026-10-18)
             Column {
                 x: Theme.horizontalPageMargin
                 anchors.verticalCenter: parent.verticalCenter
@@ -218,7 +218,7 @@ Item {
         Item { width: 1; height: Theme.paddingLarge }
 
         // One table: the stage (and what its score counts, if switched on)
-        // and the score with its unit (mo, 2026-10-18).
+        // and the score with its unit (the author, 2026-10-18).
         // Graphics rows first, then a gap, then the system rows.
         Repeater {
             readonly property var gfx: view.order.filter(function (k) { return view.results[k] && !view.results[k].system })
@@ -235,7 +235,7 @@ Item {
                 readonly property real col: width / 7
                 readonly property string about: r ? view.scoreAboutOf(modelData) : ""
                 // as on the start page: a tap opens what the score counts,
-                // one row at a time (mo, 2026-10-18: all at once cluttered)
+                // one row at a time (the author, 2026-10-18: all at once cluttered)
                 readonly property bool open: r !== null && !view.shareMode && view.openResult === modelData
                 readonly property bool canOpen: r !== null && about !== ""
                         && (common.showScoreAbout.value === true || common.showScoreAbout.value === "true")
@@ -273,7 +273,7 @@ Item {
                         font.pixelSize: Theme.fontSizeExtraSmall
                     }
                 }
-                // the score, and its unit apart and dimmed (mo, 2026-10-18)
+                // the score, and its unit apart and dimmed (the author, 2026-10-18)
                 Label {
                     visible: !modelData.gap
                     x: tableRow.col * 3.8
@@ -523,7 +523,7 @@ Item {
                     //% "Clocks"
                     text: qsTrId("id-clocks")
                 }
-                // the legend in the lines' colours, then the verdict (mo,
+                // the legend in the lines' colours, then the verdict (the author,
                 // 2026-10-18: on the graph it sat on the data)
                 Label {
                     width: parent.width

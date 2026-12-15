@@ -195,7 +195,7 @@ QSGNode *Wireframe::updatePaintNode(QSGNode *old, UpdatePaintNodeData *)
     }
 
     // the copies on a grid of SQUARE cells, centred, so the gap between the
-    // boats is the gap to the edges (mo, 2026-10-17: the taller cells of a
+    // boats is the gap to the edges (the author, 2026-10-17: the taller cells of a
     // portrait screen doubled the vertical gaps)
     const qreal w = width(), h = height();
     int cols = qMax(1, int(std::ceil(std::sqrt(m_copies * w / qMax(qreal(1), h)))));
