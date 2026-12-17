@@ -6,7 +6,16 @@ who tested every release on his own devices. He has not read the code line by li
 says what happened inside the V, graded with [LLMGD](https://github.com/moWerk/llmgd-specs)
 (v0.3), so a reviewer knows what to trust and where to look.
 
-## Current release: 2.3.0
+## Current release: 2.3.1
+
+2.3.1 (2026-12-17) adds a Jolla Store build and moves the Table stages off
+QQuickFramebufferObject onto public API, graded LLMGD-2 in its commits. The author
+tested the store build of 2.3.0 on the Jolla Phone 2026 (screenshots, Share); the Table stages
+scored within 1 % of 2.3.0 there, two alternating runs each. The armv7hl build passed the
+store validator but has not run on a device.
+
+## 2.3.0
+
 
 2.3.0 (2026-11-12) adds four code changes to 2.2.0, each graded in its own commit as
 LLMGD-3 (A3, flags U and T): the boats projected on the GPU

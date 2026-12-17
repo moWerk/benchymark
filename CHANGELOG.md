@@ -4,10 +4,22 @@ Newest first. The SailfishOS versions of the `sailfishos` branch, tagged
 `sfos-v<version>` on GitHub; the AsteroidOS watch app has its own versions.
 The README has the measuring method and the results per version.
 
-## Unreleased
+## 2.3.1 (2026-12-17), scene sfos-2.3
 
-Nothing changes on screen or in the results.
+Nothing changes on screen or in the results of the GitHub build.
 
+- A Jolla Store build (`mb2 build -- --with store`): the Settings tabs
+  from public Silica parts instead of the private TabView
+  (`store/SettingsTabs.qml`), and Run one hour at the user's own
+  brightness, since the store refuses the brightness control
+  (`store/DisplayControl.qml`); the sharing and system settings Requires
+  are left out.
+- The Table stages draw through a plain QQuickItem with its own
+  framebuffer object instead of QQuickFramebufferObject, whose Renderer
+  Sailfish's Qt 5.6 exports as private API (the store's validator refused
+  the armv7hl build for it). The same GL work at the same point of the
+  frame, so their scores stay comparable: on the Jolla Phone 2026 the
+  three stages scored within 1 % of 2.3.0, run twice each, alternating.
 - `qml/pages/Common.qml` holds the scene version, the four dconf keys that
   two pages read, `clockText()` and the run mode names, each written once.
 - Licence lines for the stage scripts and the tools; comments name the

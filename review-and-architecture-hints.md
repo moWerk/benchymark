@@ -29,7 +29,7 @@ Line counts as of the Unreleased entry in `CHANGELOG.md`.
 - `main.cpp` (121): registers the `Benchymark 1.0` types, the context properties (`FrameCounter`, `appVersion`, the architectures) and the test hooks; quits through Qt on SIGTERM so a run cut short is saved.
 - `Offscreen.*` (372 + 153): `OffscreenRun`, a graphics stage drawn into its own framebuffer through `QQuickRenderControl`, as fast as the device can, on the fixed 720 × 1600 canvas; the screen shows a copy of its frames. Also the `SFOS_OFFSCREEN_TEST` self-test.
 - `Wireframe.*` (245 + 59): the 3DBenchy wireframe as a scene graph item; since 2.3 the boats are projected on the GPU. `benchymesh.h` (128) is generated.
-- `BufferRead.*` (356 + 67): the three table stages (UBO, SSBO, texture), raw OpenGL ES 3.x, since `ShaderEffect` cannot bind buffers.
+- `BufferRead.*`: the three table stages (UBO, SSBO, texture), raw OpenGL ES 3.x, since `ShaderEffect` cannot bind buffers; a QQuickItem drawing into its own framebuffer object in `updatePaintNode` (public API only, for the Jolla Store).
 - `SystemBench.*` (294 + 127): the CPU prime, memory and storage engines, in threads so the drawing does not wait.
 - `Dots.*` (171 + 76): the dot field the system stages draw on.
 - `FrameCounter.h` (145): frames the window actually presented, the refresh rate, the GL renderer.

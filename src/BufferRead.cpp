@@ -10,6 +10,7 @@
 #include <QOpenGLFramebufferObject>
 #include <QQuickWindow>
 #include <QRegExp>
+#include <QSGSimpleTextureNode>
 #include <QVector>
 #include <cmath>
 
@@ -54,12 +55,14 @@ static const char *kFragment =
     "    fragColor = vec4(col, 1.0);\n"
     "}\n";
 
-class BufferReadRenderer : public QQuickFramebufferObject::Renderer
+// The scene graph node that owns the stage's GL objects and its framebuffer
+// object, and shows the framebuffer's texture. The scene graph deletes it on
+// the render thread with the context current.
+class BufferReadNode : public QSGSimpleTextureNode
 {
 public:
-    ~BufferReadRenderer() override
+    ~BufferReadNode() override
     {
-        // the render thread, with the context current
         QOpenGLContext *ctx = QOpenGLContext::currentContext();
         if (!ctx) return;
         QOpenGLExtraFunctions *f = ctx->extraFunctions();
@@ -67,44 +70,47 @@ public:
         if (m_buffer) f->glDeleteBuffers(1, &m_buffer);
         if (m_texture) f->glDeleteTextures(1, &m_texture);
         if (m_corners) f->glDeleteBuffers(1, &m_corners);
+        delete texture();
+        delete m_fbo;
     }
 
-    // synchronize runs first, so the fixed size is known here
-    QOpenGLFramebufferObject *createFramebufferObject(const QSize &size) override
+    // From BufferRead::updatePaintNode, the GUI thread waiting: take the
+    // item's values, draw a frame into the framebuffer object, show it.
+    // Returns why the stage cannot run, once, else empty.
+    QString frame(BufferRead *b, const QSize &size)
     {
-        return new QOpenGLFramebufferObject(m_renderSize.isValid() ? m_renderSize : size);
-    }
-
-    void synchronize(QQuickFramebufferObject *item) override
-    {
-        BufferRead *b = static_cast<BufferRead *>(item);
-        m_window = item->window();
+        QQuickWindow *window = b->window();
         if (m_mode.isEmpty()) m_mode = b->mode();   // fixed once it runs
         m_lookups = qBound(1, b->lookups(), 1024);
         m_t = float(b->t());
-        // a new render size needs a new framebuffer
-        if (b->renderSize() != m_renderSize && framebufferObject()) invalidateFramebufferObject();
-        m_renderSize = b->renderSize();
-        if (!m_report.isEmpty()) {
-            QMetaObject::invokeMethod(b, "setFailure", Qt::QueuedConnection, Q_ARG(QString, m_report));
-            m_report.clear();
+        // a new size needs a new framebuffer
+        if (!m_fbo || m_fbo->size() != size) {
+            delete texture();
+            delete m_fbo;
+            m_fbo = new QOpenGLFramebufferObject(size);
+            setTexture(window->createTextureFromId(m_fbo->texture(), m_fbo->size()));
         }
-    }
-
-    void render() override
-    {
+        QString why;
         QOpenGLContext *ctx = QOpenGLContext::currentContext();
-        QOpenGLExtraFunctions *f = ctx->extraFunctions();
         if (!m_tried) {
             m_tried = true;
-            const QString why = init(ctx);
-            if (!why.isEmpty()) {
+            why = init(ctx);
+            if (!why.isEmpty())
                 qWarning("Benchymark: %s stage cannot run: %s", qPrintable(m_mode), qPrintable(why));
-                m_report = why;
-                update();   // so synchronize hands the reason over
-            }
         }
-        const QSize size = framebufferObject()->size();
+        m_fbo->bind();
+        render(ctx);
+        m_fbo->bindDefault();
+        window->resetOpenGLState();
+        markDirty(QSGNode::DirtyMaterial);
+        return why;
+    }
+
+private:
+    void render(QOpenGLContext *ctx)
+    {
+        QOpenGLExtraFunctions *f = ctx->extraFunctions();
+        const QSize size = m_fbo->size();
         f->glViewport(0, 0, size.width(), size.height());
         f->glDisable(GL_BLEND);
         f->glDisable(GL_DEPTH_TEST);
@@ -138,10 +144,8 @@ public:
             else f->glBindTexture(GL_TEXTURE_2D, 0);
             f->glUseProgram(0);
         }
-        if (m_window) m_window->resetOpenGLState();
     }
 
-private:
     // empty when it can run, else why not
     QString init(QOpenGLContext *ctx)
     {
@@ -291,13 +295,11 @@ private:
         return s;
     }
 
-    QQuickWindow *m_window = nullptr;
-    QSize m_renderSize;
+    QOpenGLFramebufferObject *m_fbo = nullptr;
     QString m_mode;
     int m_lookups = 16;
     float m_t = 0;
     bool m_tried = false;
-    QString m_report;
     GLuint m_program = 0;
     GLuint m_buffer = 0;
     GLuint m_texture = 0;
@@ -306,13 +308,40 @@ private:
 };
 
 BufferRead::BufferRead(QQuickItem *parent)
-    : QQuickFramebufferObject(parent)
+    : QQuickItem(parent)
 {
+    setFlag(ItemHasContents, true);
 }
 
-QQuickFramebufferObject::Renderer *BufferRead::createRenderer() const
+// The render thread, the GUI thread waiting, the context current: the frame
+// is drawn here, before the scene graph draws.
+QSGNode *BufferRead::updatePaintNode(QSGNode *old, UpdatePaintNodeData *)
 {
-    return new BufferReadRenderer;
+    // the fixed render size, else the item's size in pixels
+    const qreal dpr = window() ? window()->effectiveDevicePixelRatio() : 1.0;
+    const QSize size = m_renderSize.isValid() ? m_renderSize
+                     : QSize(qRound(width() * dpr), qRound(height() * dpr));
+    if (size.isEmpty() || !window()) {
+        delete old;
+        return nullptr;
+    }
+    BufferReadNode *node = static_cast<BufferReadNode *>(old);
+    if (!node) {
+        node = new BufferReadNode;
+        // as QQuickFramebufferObject showed it (smooth, not mirrored)
+        node->setFiltering(QSGTexture::Linear);
+    }
+    const QString why = node->frame(this, size);
+    node->setRect(boundingRect());
+    if (!why.isEmpty())
+        QMetaObject::invokeMethod(this, "setFailure", Qt::QueuedConnection, Q_ARG(QString, why));
+    return node;
+}
+
+void BufferRead::geometryChanged(const QRectF &now, const QRectF &before)
+{
+    QQuickItem::geometryChanged(now, before);
+    if (now.size() != before.size()) update();
 }
 
 void BufferRead::setMode(const QString &m)
@@ -342,8 +371,6 @@ void BufferRead::setRenderSize(const QSize &s)
 {
     if (s == m_renderSize) return;
     m_renderSize = s;
-    // a fixed size: the item's own size changes must not make a new FBO
-    setTextureFollowsItemSize(!s.isValid());
     emit renderSizeChanged();
     update();
 }

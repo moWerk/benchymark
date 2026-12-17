@@ -5,7 +5,7 @@
 #ifndef BUFFERREAD_H
 #define BUFFERREAD_H
 
-#include <QQuickFramebufferObject>
+#include <QQuickItem>
 #include <QSize>
 
 // SailfishOS: the GPU buffer stages (asked for on the forum by kan_ibal,
@@ -17,7 +17,13 @@
 //
 // A GPU or driver that cannot run a mode says why in `failure`; the stage is
 // then skipped and its row shows a dash.
-class BufferRead : public QQuickFramebufferObject
+//
+// Public API only (2.3.1): until 2.3.0 this was a QQuickFramebufferObject,
+// whose Renderer Sailfish's Qt 5.6 exports as Qt_5_PRIVATE_API, which the
+// Jolla Store refuses. The item draws into its own framebuffer object in
+// updatePaintNode, on the render thread with the context current, before the
+// scene graph draws: where QQuickFramebufferObject drew it too.
+class BufferRead : public QQuickItem
 {
     Q_OBJECT
     // "ubo", "ssbo" or "texture"
@@ -34,7 +40,6 @@ class BufferRead : public QQuickFramebufferObject
 
 public:
     explicit BufferRead(QQuickItem *parent = nullptr);
-    Renderer *createRenderer() const override;
 
     QString mode() const { return m_mode; }
     void setMode(const QString &m);
@@ -48,6 +53,11 @@ public:
 
     // from the render thread, queued
     Q_INVOKABLE void setFailure(const QString &why);
+
+protected:
+    QSGNode *updatePaintNode(QSGNode *old, UpdatePaintNodeData *) override;
+    // without a fixed render size the framebuffer follows the item
+    void geometryChanged(const QRectF &now, const QRectF &before) override;
 
 signals:
     void modeChanged();
