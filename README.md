@@ -22,6 +22,10 @@ utilized by an application and have a nice front end"*. This is that front end.
 
 Video: [Benchymark on a Jolla C2 and the Jolla Tablet](https://youtu.be/HsU34zeBwqI)
 
+Results: [The Benchy Regatta](https://mowerk.net/benchymark-results/), the
+scores of SailfishOS phones and tablets from the runs people posted in the
+forum thread. To add yours, post the run's JSON file there.
+
 The loop from the watch closes on the phone too. 3DBenchy is the object
 3D printers are tested with; on those printers the community prints parts for
 the Jolla Phone 2 and for Linux phones in general. The phone now draws the boat
