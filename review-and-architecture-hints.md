@@ -41,7 +41,7 @@ Line counts as of the Unreleased entry in `CHANGELOG.md`.
 - `pages/MainPage.qml` (1111): the whole run: the stage list, the run modes, the sequence of stages, the scoring, the run's JSON. Its `sceneVersion` comment is the history of the scenes.
 - `pages/Common.qml` (51): what several pages share: the scene version, the dconf keys two pages read, `clockText()` and the run mode names. Each page makes its own instance.
 - `pages/ResultsView.qml` (635): one run's results drawn from its JSON, on the page and off screen for Share. `pages/ResultsPane.qml` (219) adds the pulley and Share, `pages/ResultsPage.qml` (21) shows a saved run.
-- `pages/SettingsPage.qml` (305): Settings and the saved runs as two tabs (private Silica `TabView`). `pages/ComparePage.qml` (143): two saved runs side by side.
+- `pages/SettingsPage.qml` (about 285): Settings and the saved runs as two tabs. `pages/SettingsTabs.qml`: the tabs, Silica's private `TabView`; the Jolla Store build installs `store/SettingsTabs.qml`, the same two tabs from public components with TabBar's metrics. `pages/DisplayControl.qml`: the 50 % display of Run one hour through `org.nemomobile.systemsettings`; the store build installs `store/DisplayControl.qml`, which cannot set it. `pages/ComparePage.qml` (143): two saved runs side by side.
 - `stages/`: one file per stage. The graphics stages `BenchyLow`, `BenchyHigh`, `Glow`, `ShaderLow`, `ShaderHigh`, `BufferStage` (with `BufferUbo`, `BufferSsbo`, `BufferTexture`), `Overdraw`, `Cascade`, `Icons`; the system stages `CpuPrime`, `CpuPrimeSingle`, `Memory`, `OneMillion` (with the worker `counter.js`), `Storage`. `Motion.js` moves the stages by measured time, `Ramp.js` is the AsteroidOS colour ramp.
 
 ## Read these first
@@ -62,7 +62,7 @@ Icons, `qml/images/`, translations, packaging, the watch tree above, `results/` 
   - `SFOS_SELFTEST_SHARE=1` saves the share picture as `share-test.png` (and a copy in Pictures/Screenshots);
   - `SFOS_SELFTEST_PAGE=settings|runs|compare` opens that page;
   - `SFOS_OFFSCREEN_TEST=<stage file>:<load>,...[:<warm ms>:<measure ms>]` measures one graphics stage off screen and quits.
-- Jolla Store: the app is not meant for it. The validator (5.1.0.11) refuses the `Sailfish.Silica.private` import in `SettingsPage.qml` (the tabs), `org.nemomobile.systemsettings` in `MainPage.qml` (Run one hour sets the display to 50 % with automatic brightness off) and the `sailfishshare-components` and `nemo-qml-plugin-systemsettings` Requires; it also wants a build on the 5.1 target, while the README builds on 4.5.0.18.
+- Jolla Store: the validator (5.1.0.11) refuses the `Sailfish.Silica.private` import (the tabs), `org.nemomobile.systemsettings` (Run one hour sets the display to 50 % with automatic brightness off) and the `sailfishshare-components` and `nemo-qml-plugin-systemsettings` Requires, and it wants a build on the 5.1 target. The store build (`mb2 -t SailfishOS-5.1.0.11-aarch64 build -- --with store`) swaps `SettingsTabs.qml` and `DisplayControl.qml` for their `store/` versions and drops the two Requires; Run one hour then runs at the user's brightness and says so in its hint, and the results name no brightness.
 - `MainPage.qml` is over a thousand lines: page, run sequence and scoring in one file.
 - The stages draw on a fixed 720 × 1600 canvas; on screen it is scaled. The run screen's black and white over the canvas are intended, not missed theme colours.
 - The other dconf keys (`skipped`, `mode`, the old `loop`, `savedDisplay`, `runsImported`) live in `MainPage.qml` only.

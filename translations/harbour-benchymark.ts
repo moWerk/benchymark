@@ -233,6 +233,11 @@
         <source>A defined battery and temperature test, ends at 1:00:00. The display runs at 50 % brightness with automatic brightness off, and is set back afterwards.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message id="id-hint-hour-own-brightness">
+        <location filename="../qml/pages/MainPage.qml" line="1071"/>
+        <source>A defined battery and temperature test, ends at 1:00:00. The display stays at your brightness: set the same one for every run you compare.</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message id="id-hint-loop">
         <location filename="../qml/pages/MainPage.qml" line="1130"/>
         <source>Until you tap: overheating and throttling diagnosis</source>

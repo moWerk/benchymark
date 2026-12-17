@@ -106,7 +106,7 @@ def test_qml_types_the_phone_has(pattern, what):
     assert not hits, what
 
 
-SILICA_PRIVATE_ALLOWED = {"SettingsPage.qml"}  # the tabs; Chum only, see the hints file
+SILICA_PRIVATE_ALLOWED = {"SettingsTabs.qml"}  # the tabs; the store build replaces it, see the hints file
 
 
 def test_silica_private_only_where_allowed():

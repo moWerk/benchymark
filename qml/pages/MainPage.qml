@@ -8,7 +8,6 @@ import Sailfish.Silica 1.0
 import Nemo.KeepAlive 1.2
 import Nemo.Configuration 1.0
 import Benchymark 1.0
-import org.nemomobile.systemsettings 1.0
 
 Page {
     id: page
@@ -226,51 +225,15 @@ Page {
     property var clocks: []       // [seconds since start, cpu %, gpu % or null, throttled]
     property int brightnessAtStart: -1   // percent of the maximum
     property bool brightnessSet: false   // the run set it (Run one hour)
-    DisplaySettings {
-        id: displaySettings
-        // a run that was killed before it could put the display back
-        onPopulatedChanged: page.restoreDisplay()
-    }
-
-    // Run one hour runs the display at 50 % with automatic brightness off,
-    // so drains compare (the author, 2026-10-18). The user's values are kept in the
-    // settings until they are back, so a killed run restores them at the
-    // next start.
+    // Run one hour runs the display at 50 % with automatic brightness off, so drains
+    // compare (the author, 2026-10-18); DisplayControl.qml sets it and puts it back.
     readonly property int hourBrightness: 50
-    ConfigurationValue {
-        id: savedDisplay
-        key: "/apps/harbour-benchymark/savedDisplay"
-        defaultValue: ""
-    }
-    function setDisplayForHour() {
-        if (!displaySettings.populated || displaySettings.maximumBrightness <= 0) return false
-        if (savedDisplay.value === "")
-            savedDisplay.value = JSON.stringify({
-                brightness: displaySettings.brightness,
-                auto: displaySettings.autoBrightnessEnabled,
-                als: displaySettings.ambientLightSensorEnabled })
-        displaySettings.autoBrightnessEnabled = false
-        displaySettings.ambientLightSensorEnabled = false
-        displaySettings.brightness = Math.max(1, Math.round(displaySettings.maximumBrightness * hourBrightness / 100))
-        return true
-    }
-    function restoreDisplay() {
-        if (savedDisplay.value === "" || !displaySettings.populated) return
-        try {
-            var d = JSON.parse(savedDisplay.value)
-            displaySettings.ambientLightSensorEnabled = d.als
-            displaySettings.autoBrightnessEnabled = d.auto
-            displaySettings.brightness = d.brightness
-        } catch (e) {
-            console.warn("Benchymark: saved display settings unreadable: " + e)
-        }
-        savedDisplay.value = ""
-    }
+    DisplayControl { id: display }
     // Closed mid-run (from the cover, or the system ending the app): the run
     // so far is saved, as a tap would (night audit: a long run was lost)
     Component.onDestruction: {
         if (view === "run") stop()
-        restoreDisplay()
+        display.restore()
     }
     Timer {
         interval: 1000
@@ -327,10 +290,8 @@ Page {
         interruptions = 0
         savedAt = 0
         log.resetRun()
-        brightnessSet = mode === "hour" && setDisplayForHour()
-        brightnessAtStart = brightnessSet ? hourBrightness
-                : displaySettings.maximumBrightness > 0
-                ? Math.round(displaySettings.brightness * 100 / displaySettings.maximumBrightness) : -1
+        brightnessSet = mode === "hour" && display.setForRun(hourBrightness)
+        brightnessAtStart = brightnessSet ? hourBrightness : display.currentPercent()
         results = ({})
         order = []
         loops = 0
@@ -561,7 +522,7 @@ Page {
         introTimer.stop()
         introClock.stop()
         intro = false
-        if (brightnessSet) restoreDisplay()
+        if (brightnessSet) display.restore()
         offscreen.unload()
         stageLoader.source = ""
         step = -1
@@ -1103,8 +1064,11 @@ Page {
     readonly property var modeHints: ({
         //% "For comparable results"
         once: qsTrId("id-hint-once"),
-        //% "A defined battery and temperature test, ends at 1:00:00. The display runs at 50 % brightness with automatic brightness off, and is set back afterwards."
-        hour: qsTrId("id-hint-hour"),
+        hour: display.canSet
+              //% "A defined battery and temperature test, ends at 1:00:00. The display runs at 50 % brightness with automatic brightness off, and is set back afterwards."
+              ? qsTrId("id-hint-hour")
+              //% "A defined battery and temperature test, ends at 1:00:00. The display stays at your brightness: set the same one for every run you compare."
+              : qsTrId("id-hint-hour-own-brightness"),
         //% "Until you tap: overheating and throttling diagnosis"
         loop: qsTrId("id-hint-loop")
     })

@@ -1,3 +1,10 @@
+# The Jolla Store build: mb2 build -- --with store. The store refuses Silica's private
+# TabView, org.nemomobile.systemsettings and the sailfishshare-components requirement, so
+# store/SettingsTabs.qml and store/DisplayControl.qml replace their qml/pages/ namesakes
+# (the same tabs from public components; Run one hour at the user's brightness). Sharing
+# still uses Sailfish.Share, which the store allows and every SailfishOS has.
+%bcond_with store
+
 Name:       harbour-benchymark
 Summary:    Benchymark, a rendering benchmark
 Version:    2.3.0
@@ -9,8 +16,10 @@ Requires:   sailfishsilica-qt5 >= 0.10.9
 Requires:   libkeepalive
 Requires:   qt5-qtgraphicaleffects
 Requires:   nemo-qml-plugin-configuration-qt5
+%if %{without store}
 Requires:   sailfishshare-components
 Requires:   nemo-qml-plugin-systemsettings
+%endif
 BuildRequires:  pkgconfig(sailfishapp) >= 1.0.2
 BuildRequires:  pkgconfig(Qt5Core)
 BuildRequires:  pkgconfig(Qt5Qml)
@@ -58,6 +67,10 @@ Links:
 
 %install
 %qmake5_install
+%if %{with store}
+install -m 644 store/SettingsTabs.qml %{buildroot}%{_datadir}/%{name}/qml/pages/SettingsTabs.qml
+install -m 644 store/DisplayControl.qml %{buildroot}%{_datadir}/%{name}/qml/pages/DisplayControl.qml
+%endif
 desktop-file-install --delete-original \
     --dir %{buildroot}%{_datadir}/applications \
     %{buildroot}%{_datadir}/applications/*.desktop
