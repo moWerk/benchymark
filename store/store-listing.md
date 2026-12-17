@@ -37,9 +37,10 @@ Utilities
 
 The store build, not the GitHub release asset (that one also sets the brightness for Run one
 hour and uses Silica's private tab view, which the store refuses):
-/srv/build/sailfish-sdk/out/keep/benchymark-store-2.3.0/harbour-benchymark-2.3.0-1.aarch64.rpm
-(built with `mb2 -t SailfishOS-5.1.0.11-aarch64 build -- --with store` from 59acf6d; passed
-rpmvalidation on the SailfishOS-5.1.0.11-aarch64 target, 2026-12-17)
+/srv/build/sailfish-sdk/out/keep/benchymark-store-2.3.1/harbour-benchymark-2.3.1-1.aarch64.rpm
+/srv/build/sailfish-sdk/out/keep/benchymark-store-2.3.1/harbour-benchymark-2.3.1-1.armv7hl.rpm
+(aarch64 built with `mb2 -t SailfishOS-5.1.0.11-aarch64 build -- --with store`, armv7hl with the SailfishOS-4.5.0.18-armv7hl target, both from c919709; passed
+rpmvalidation on the 5.1.0.11-aarch64 and 4.5.0.18-armv7hl targets, 2026-12-17)
 
 ## Device type
 
